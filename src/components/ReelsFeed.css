@@ -1,0 +1,37 @@
+.reels-container {
+  height: 100dvh; /* Fix React 7 Layout */
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory; /* 60fps scroll */
+  scroll-behavior: smooth;
+  background: #000;
+}
+
+.reel-card {
+  height: 100dvh;
+  scroll-snap-align: start;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.reel-card figure {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.reel-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* CSS object-fit: cover */
+}
+
+.reel-overlay {
+  position: absolute;
+  bottom: 2rem;
+  left: 1rem;
+  color: white;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+}
