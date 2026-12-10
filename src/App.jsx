@@ -2,29 +2,39 @@
 import { useContext, useEffect } from 'react';
 import { AppProvider, AppStateContext } from './context/AppProvider';
 import { ThemeForm } from './components/ThemeForm';
+import { EvidenceGrid } from './components/EvidenceGrid';
 
 function AppContent() {
   const state = useContext(AppStateContext);
 
-  // Sync theme to document (Fix legacy invert bug)
+  // Ex 0.1: Sync theme
   useEffect(() => {
-    // Correctly invert: if state is dark, dataset is dark. If light, dataset is light.
     document.documentElement.dataset.theme = state.theme;
   }, [state.theme]);
 
   return (
-    <main>
+    // Sử dụng thẻ main, article, header (Zero Div-Soup)
+    <main style={{ padding: '2rem', display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+      <header>
+        <h1>Lab 5 - Exercises Dashboard</h1>
+      </header>
+      
+      {/* KHU VỰC EX 0.1: Settings */}
       <article>
-        <h1>Lab 5 - Ex 0.1</h1>
+        <h2>Ex 0.1: Architecture & Context</h2>
         <ThemeForm />
-        <section aria-live="polite">
+        <section aria-live="polite" style={{ marginTop: '1rem' }}>
           <dl>
             <dt>Current Theme</dt>
             <dd>{state.theme}</dd>
-            <dt>Current Tab</dt>
-            <dd>{state.activeTab}</dd>
           </dl>
         </section>
+      </article>
+
+      {/* KHU VỰC EX 0.2: Evidence Grid */}
+      <article>
+        <h2>Ex 0.2: Zero-Effect Pagination</h2>
+        <EvidenceGrid />
       </article>
     </main>
   );
