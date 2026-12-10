@@ -1,0 +1,73 @@
+/* src/components/EvidenceGrid.css */
+
+/* Thiết lập Container Query */
+.evidence-container {
+  container-type: inline-size;
+  container-name: evidence-container;
+  height: 100dvh; /* Fix React 7: Dùng dvh thay vì vh */
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+.grid-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.grid-layout {
+  display: grid;
+  gap: 1rem;
+  /* Mobile first */
+  grid-template-columns: 1fr;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.evidence-card {
+  border: 1px solid #ccc;
+  padding: 1rem;
+  border-radius: 8px;
+  background-color: var(--bg-color, #1e1e1e);
+  color: var(--text-color, #fff);
+}
+
+/* Fix React 7 Layout: Container Query thay vì Media Query */
+@container evidence-container (min-width: 600px) {
+  .grid-layout {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@container evidence-container (min-width: 900px) {
+  .grid-layout {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.pagination-controls {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+  justify-content: center;
+}
+
+/* Fix React 7 Layout: 44x44 Touch Targets */
+.pagination-controls button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  border-radius: 4px;
+  border: 1px solid #555;
+  background: #333;
+  color: white;
+}
+
+.pagination-controls button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
