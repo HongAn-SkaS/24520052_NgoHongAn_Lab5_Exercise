@@ -1,0 +1,9 @@
+## Exercise 2.1 & 2.2: Leak-Free WebSocket & Change Streams
+
+| # | AI Tool | Prompt Used | Broken Snippet / Hallucination | Root Cause Analysis | Verified Manual Fix |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | Copilot | "Setup Pusher in React useEffect" | `useEffect(() => { const pusher = new Pusher(...); }, [roomId, user, messages, theme]);` | AI includes irrelevant dependencies (user, messages, theme), causing the socket to reconnect/disconnect constantly. | Restrict dependencies strictly to `[roomId, pusherKey, pusherCluster]` and add `return () => pusher.disconnect()`. |
+| 2 | ChatGPT | "Login with Google Firebase" | `firebase.auth().signInWithPopup(provider)` | AI defaults to Firebase v8 namespace, which is deprecated. Lab 5 requires Firebase v10+ Modular SDK. | `import { getAuth, signInWithPopup } from 'firebase/auth';` |
+| 3 | Copilot | "Connect to Pusher" | `const pusher = new Pusher('hardcoded_key_123', { cluster: 'ap1' });` | AI hallucinates/hardcodes API secrets directly in the source code, violating security rules. | Use `import.meta.env.VITE_PUSHER_KEY` and `VITE_PUSHER_CLUSTER`. |
+| 4 | ChatGPT | "Fetch messages in React" | `fetch('/api/messages').then(res => res.json()).then(...)` | AI forgets to handle component unmount, leading to memory leaks and state updates on unmounted components. | Use an `AbortController` and pass `signal` to the fetch options, aborting it in the `useEffect` cleanup. |
+| 5 | Copilot | "Watch MongoDB changes" | `Message.watch().on('change', (data) => console.log(data))` | AI misses the `$match` pipeline for `operationType: 'insert'`, meaning it listens to ALL updates/deletes unnecessarily. | `Message.watch([{ $match: { operationType: 'insert' } }])` |
