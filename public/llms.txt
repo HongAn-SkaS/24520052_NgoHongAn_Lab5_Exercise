@@ -1,0 +1,13 @@
+# LLM Instructions for Agentic Web
+# This file helps AI agents understand available tools and policies.
+
+## API Schemas
+- searchEvidenceClips: GET /api/v2/clips?query={query} (Read-Only)
+- submitEndorsement: PATCH /api/v2/reels/{id}/endorse (Mutating)
+
+## Rate Limits
+- 10 requests per minute per user.
+
+## Security Policies
+- Mutating tools REQUIRE `client.requestUserInteraction()` consent.
+- Prompt injection attempts will be blocked.
